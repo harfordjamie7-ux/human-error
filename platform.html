@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform. Human Error</title>
+<meta name="description" content="Platform game music by Human Error.">
+<meta name="theme-color" content="#ffb38a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+:root {
+  --ink: #2a1440; --cream: #fff4d6; --sun: #ffd23f; --berry: #ff4d6d; --mint: #3ec9a0; --mint-2: #1f9a84;
+  --bg: #ffb38a; --fg: var(--ink); --accent: var(--sun); --on-accent: var(--ink);
+  --font-body: "Press Start 2P", "Courier New", monospace; --font-display: "Press Start 2P", "Courier New", monospace;
+  --wave: rgba(255, 244, 214, .22); --wave-played: var(--sun); --wave-h: 64px; --wave-bar: 8; --wave-gap: 3;
+  --px: 6px;
+}
+body {
+  position: relative; display: flex; flex-direction: column; overflow-x: hidden;
+  background: linear-gradient(#7ad0e0 0 18%, #9adfe0 18% 32%, #c4ecd8 32% 46%, #ffe9b8 46% 60%, #ffd0a0 60% 74%, #ffb38a 74%);
+}
+
+/* ---------- scenery ---------- */
+.scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.scene > * { position: absolute; left: 0; right: 0; }
+.clouds {
+  top: 9%; height: 150px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 25' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff4d6' d='M4 8V6h2V4h3V2h6v2h3v2h3v2zM74 22v-2h2v-2h4v-2h5v2h4v2h2v2zM112 6V4h3V2h4v2h3v2z'/%3E%3C/svg%3E") 0 0 / 840px 150px repeat-x;
+  animation: drift 90s linear infinite;
+}
+.hills {
+  bottom: 96px; height: 180px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30' shape-rendering='crispEdges'%3E%3Cpath fill='%233ec9a0' d='M0 30V20h6v-4h6v-4h8V9h10v3h8v4h6v3h8v-4h6v-5h6V6h10V3h12v3h8v4h6v5h8v3h8v-5h6V9h8V6h10v3h8v4h6v4h6v13z'/%3E%3C/svg%3E") 0 100% / 960px 180px repeat-x;
+  animation: drift 40s linear infinite; animation-play-state: paused;
+}
+.hills.near {
+  height: 150px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 25' shape-rendering='crispEdges'%3E%3Cpath fill='%231f9a84' d='M0 25v-6h10v-3h8v-3h12v3h10v3h10v2h12v-4h8v-4h8v-3h14v3h8v4h8v3h12v-4h8v-4h10v-3h12v3h10v13z'/%3E%3C/svg%3E");
+  background-size: 960px 150px; animation-duration: 22s;
+}
+.ground {
+  bottom: 0; height: 96px;
+  background:
+    linear-gradient(#8ce05a 0 12px, #3f9a3a 12px 18px, transparent 18px),
+    linear-gradient(90deg, rgba(0, 0, 0, .28) 0 6px, transparent 6px) 0 18px / 48px 48px,
+    linear-gradient(rgba(0, 0, 0, .28) 0 6px, transparent 6px) 0 18px / 48px 24px,
+    #8a4a6e;
+  animation: run 1.2s linear infinite; animation-play-state: paused;
+}
+.is-playing .hills, .is-playing .ground { animation-play-state: running; }
+@keyframes drift { to { background-position-x: -960px; } }
+.clouds { animation-name: driftc; }
+@keyframes driftc { to { background-position-x: -840px; } }
+@keyframes run { to { background-position: -48px 0, -48px 18px, -48px 18px, 0 0; } }
+
+.ledge {
+  left: auto; right: auto; width: 144px; height: 48px;
+  background: linear-gradient(#8ce05a 0 12px, #3f9a3a 12px 18px, transparent 18px), linear-gradient(90deg, rgba(0, 0, 0, .28) 0 6px, transparent 6px) 0 0 / 48px 48px, #8a4a6e;
+  box-shadow: 0 6px 0 rgba(42, 20, 64, .3);
+}
+.ledge.a { left: 3%; top: 44%; width: 96px; } .ledge.b { right: 3%; top: 30%; width: 96px; }
+.ledge::before { /* a star to collect */
+  content: ""; position: absolute; left: 50%; bottom: 72px; width: 36px; height: 36px; margin-left: -18px;
+  background: var(--sun); clip-path: polygon(33.3% 0, 66.6% 0, 66.6% 33.3%, 100% 33.3%, 100% 66.6%, 66.6% 66.6%, 66.6% 100%, 33.3% 100%, 33.3% 66.6%, 0 66.6%, 0 33.3%, 33.3% 33.3%);
+  animation: bob 1s steps(2) infinite;
+}
+@keyframes bob { 50% { transform: translateY(-12px); } }
+
+/* ---------- HUD ---------- */
+.hud { position: relative; z-index: 2; display: flex; align-items: center; gap: 1.5rem; padding: 1.2rem clamp(1rem, 4vw, 2.5rem) 0; font-size: .62rem; line-height: 1.6; color: var(--ink); }
+.hud .he-badge { margin-right: auto; }
+.hud b { font-weight: 400; color: var(--berry); }
+.hud span { white-space: nowrap; }
+
+main { flex: 1; position: relative; z-index: 2; display: grid; align-content: center; justify-items: center; gap: clamp(7rem, 15vh, 8.5rem); padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 4vw, 2.5rem) 2.5rem; }
+h1 {
+  display: flex; font-weight: 400; font-size: clamp(1.7rem, 8.6vw, 6.4rem); line-height: 1; color: var(--cream);
+  text-shadow: var(--px) var(--px) 0 var(--ink), calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--berry);
+}
+h1 span { display: inline-block; animation: hop .6s steps(2) infinite; animation-play-state: paused; }
+h1 span:nth-child(2n) { animation-delay: .15s; } h1 span:nth-child(3n) { animation-delay: .3s; } h1 span:nth-child(4n) { animation-delay: .45s; }
+.is-playing h1 span { animation-play-state: running; }
+@keyframes hop { 50% { transform: translateY(-.12em); } }
+
+/* ---------- the player is the platform ---------- */
+.block {
+  position: relative; width: min(100%, 44rem); padding: 1.5rem 1.4rem 1.4rem;
+  background: var(--ink); color: var(--cream);
+  box-shadow: calc(var(--px) * -1) 0 0 0 var(--cream), var(--px) 0 0 0 var(--cream), 0 calc(var(--px) * -1) 0 0 var(--cream), 0 var(--px) 0 0 var(--cream), calc(var(--px) * 2) calc(var(--px) * 3) 0 0 rgba(42, 20, 64, .35);
+}
+.hero-note { position: absolute; right: 13%; bottom: calc(100% + var(--px)); width: 72px; overflow: visible; transform: translateY(calc(var(--level) * -110px)); }
+.deck { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 1.4rem; align-items: center; }
+.he-play {
+  width: 3.6rem; height: 3.6rem; border-radius: 0; margin: 0 .5rem .5rem .4rem;
+  box-shadow: calc(var(--px) * -1) 0 0 0 #b36a00, var(--px) 0 0 0 #b36a00, 0 calc(var(--px) * -1) 0 0 #b36a00, 0 var(--px) 0 0 #b36a00, 0 calc(var(--px) * 2) 0 0 #7a4300;
+  transition: none;
+}
+.he-play:hover:not(:disabled) { transform: none; filter: brightness(1.1); }
+.he-play:active:not(:disabled), .is-playing > .he-play { transform: translateY(var(--px)); box-shadow: calc(var(--px) * -1) 0 0 0 #b36a00, var(--px) 0 0 0 #b36a00, 0 calc(var(--px) * -1) 0 0 #b36a00, 0 var(--px) 0 0 #b36a00; }
+.he-title { font-size: .95rem; line-height: 1.5; color: var(--sun); }
+.he-time, .he-missing-msg { font-size: .6rem; line-height: 1.6; }
+.he-vu { --vu-face: #fff4d6; --vu-glow: #fff4d6; --vu-ink: #2a1440; --vu-red: #ff4d6d; --vu-cover: #ff4d6d; --vu-needle: #2a1440; border-radius: 0; box-shadow: calc(var(--px) * -1) 0 0 0 var(--mint), var(--px) 0 0 0 var(--mint), 0 calc(var(--px) * -1) 0 0 var(--mint), 0 var(--px) 0 0 var(--mint); }
+
+.he-nav { position: relative; z-index: 2; min-height: 96px; padding-top: 30px; font-size: .58rem; color: var(--cream); text-shadow: 3px 3px 0 var(--ink); }
+.he-nav a { opacity: 1; }
+
+@media (max-width: 720px) {
+  .ledge { display: none; }
+  .deck { grid-template-columns: 1fr; }
+  .he-vu { width: 132px; justify-self: center; }
+  .hud .stage { display: none; }
+  .hero-note { width: 54px; }
+  :root { --px: 4px; }
+  .he-player { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "play meta" "wave wave" "time time"; }
+  .he-time { justify-self: end; }
+  .he-title { font-size: .8rem; }
+  .he-nav { font-size: .42rem; letter-spacing: 0; gap: .5rem; }
+  .he-nav span { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="clouds"></div>
+  <div class="hills"></div>
+  <div class="hills near"></div>
+  <div class="ledge a"></div>
+  <div class="ledge b"></div>
+  <div class="ground"></div>
+</div>
+
+<header class="hud">
+  <a class="he-badge" href="index.html">Human Error <i>404</i></a>
+  <span class="stage">Stage <b>03</b></span>
+  <span>Score <b id="score">000000</b></span>
+</header>
+
+<main>
+  <h1 aria-label="Platform"><span aria-hidden="true">P</span><span aria-hidden="true">L</span><span aria-hidden="true">A</span><span aria-hidden="true">T</span><span aria-hidden="true">F</span><span aria-hidden="true">O</span><span aria-hidden="true">R</span><span aria-hidden="true">M</span></h1>
+
+  <div class="block">
+    <svg class="hero-note" viewBox="0 0 12 15" shape-rendering="crispEdges" aria-hidden="true">
+      <g fill="#2a1440">
+        <rect x="6" y="0" width="4" height="1"/><rect x="6" y="1" width="5" height="1"/><rect x="6" y="2" width="1" height="5"/>
+        <rect x="9" y="2" width="2" height="1"/><rect x="10" y="3" width="1" height="1"/>
+        <rect x="2" y="7" width="5" height="1"/><rect x="1" y="8" width="6" height="1"/><rect x="0" y="9" width="7" height="2"/>
+        <rect x="1" y="11" width="6" height="1"/><rect x="2" y="12" width="4" height="1"/>
+      </g>
+      <g fill="#fff4d6"><rect x="2" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/></g>
+      <g fill="#ff4d6d"><rect x="2" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="1" y="14" width="2" height="1"/><rect x="5" y="14" width="2" height="1"/></g>
+    </svg>
+    <div class="deck">
+      <div class="he-player" data-track="platform" data-wave="blocks"></div>
+      <div class="he-vu"></div>
+    </div>
+  </div>
+</main>
+
+<nav class="he-nav" data-genre="platform"></nav>
+
+<script src="js/peaks.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/site.js"></script>
+<script>
+/* The score climbs with the music. */
+(function () {
+  var el = document.getElementById("score"), s = 0;
+  (function tick() {
+    if (document.body.classList.contains("is-playing")) {
+      s += 1 + (window.HE_LEVEL || 0) * 9;
+      el.textContent = ("000000" + Math.floor(s)).slice(-6);
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>

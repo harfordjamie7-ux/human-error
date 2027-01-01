@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horror. Human Error</title>
+<meta name="description" content="Horror music for video games by Human Error.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+:root {
+  --bone: #ddd7c8; --blood: #e0261f;
+  --bg: #0b0d0c; --fg: var(--bone); --accent: var(--blood); --on-accent: #fff;
+  --font-body: "VT323", "Courier New", monospace; --font-display: "Anton", "Impact", sans-serif;
+  --wave: rgba(221, 215, 200, .28); --wave-played: #ff3a30; --wave-h: 70px;
+  --mx: 50vw; --my: 55vh; --fl: 1;
+}
+body {
+  position: relative; display: flex; flex-direction: column; overflow-x: hidden; font-size: 1.35rem; line-height: 1;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(70, 86, 70, .55), transparent 45%),
+    radial-gradient(ellipse at 84% 70%, rgba(84, 60, 48, .5), transparent 50%),
+    radial-gradient(ellipse at 60% 10%, rgba(40, 52, 58, .6), transparent 40%),
+    #39433d;
+}
+body::before { /* damp plaster */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .75;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* scratched into the wall */
+.tally { position: absolute; width: 74px; height: 58px; opacity: .55; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 6px, #cfc8b6 6px 9px, transparent 9px 18px); transform: rotate(var(--t, -4deg)); }
+.tally::after { content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 3px; background: #cfc8b6; transform: rotate(-24deg); }
+.tally.a { left: 7%; top: 24%; } .tally.b { left: 14%; top: 31%; --t: 3deg; } .tally.c { right: 9%; top: 58%; --t: -8deg; } .tally.d { right: 17%; top: 19%; --t: 6deg; width: 38px; }
+.tally.d::after { display: none; }
+
+/* ---------- on-screen display ---------- */
+.osd { position: relative; z-index: 7; display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem clamp(1rem, 4vw, 2.5rem) 0; font-size: 1.7rem; color: #fff; text-shadow: 2px 0 rgba(255, 0, 60, .55), -2px 0 rgba(0, 255, 255, .45); }
+.osd .he-badge { margin-right: auto; text-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+.osd-state::before { content: "STOP \25A0"; }
+.is-playing .osd-state::before { content: "PLAY \25B6"; }
+body:has(.he-player.is-missing) .osd-state::before { content: "NO TAPE"; animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+main { flex: 1; position: relative; z-index: 2; display: grid; align-content: center; justify-items: center; gap: clamp(1rem, 4vh, 2.4rem); padding: clamp(1.5rem, 5vh, 3rem) clamp(1rem, 4vw, 2.5rem); }
+h1 {
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(5rem, 25vw, 21rem); line-height: .86; letter-spacing: .02em; text-transform: uppercase; color: var(--bone);
+  text-shadow: calc(-.012em - var(--level) * .03em) 0 rgba(0, 255, 255, .5), calc(.012em + var(--level) * .03em) 0 rgba(255, 0, 50, .75);
+  animation: jitter 5s steps(1) infinite;
+}
+@keyframes jitter { 0%, 100% { transform: none; } 41% { transform: translateX(-5px) skewX(-3deg); } 42% { transform: translateX(4px); } 43% { transform: none; } 78% { transform: translateY(3px) skewX(4deg); } 79% { transform: none; } }
+
+.deck { width: min(100%, 46rem); display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 1.6rem; align-items: center; padding: 1.3rem 1.4rem; background: rgba(0, 0, 0, .42); box-shadow: inset 0 0 0 1px rgba(221, 215, 200, .3); }
+.he-play { width: 4rem; height: 4rem; background: radial-gradient(circle at 38% 30%, #ff7a6e, #e0261f 45%, #7a0c08); box-shadow: 0 0 0 3px #0a0a0a, 0 0 0 5px #6a6a6a, 0 0 calc(12px + var(--level) * 40px) rgba(255, 40, 30, .7); }
+.he-title { font-size: 1.9rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.he-time { font-size: 1.5rem; }
+.he-missing-msg { font-size: 1.5rem; text-transform: uppercase; letter-spacing: .06em; opacity: 1; color: #fff; }
+.he-vu { --vu-face: #120909; --vu-glow: #3a1010; --vu-ink: #ddd7c8; --vu-red: #e0261f; --vu-needle: #ff3a30; --vu-cover: #000; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(221, 215, 200, .4), 0 0 calc(var(--level) * 30px) rgba(255, 40, 30, calc(var(--level) * .6)); animation: shake .12s steps(2) infinite; animation-play-state: paused; }
+.is-playing .he-vu { animation-play-state: running; }
+@keyframes shake { 50% { transform: translate(1px, -1px); } }
+
+.he-nav { position: relative; z-index: 7; font-size: 1.35rem; letter-spacing: .06em; color: #fff; }
+.he-nav a { opacity: .85; }
+
+/* ---------- the dark, and the torch ---------- */
+.dark {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, .1) calc(var(--r) * .5), rgba(0, 0, 0, .8) var(--r), rgba(0, 0, 0, .86) 100%);
+  --r: calc((250px + var(--level) * 150px) * var(--fl));
+}
+.beam { /* the torch's own light */
+  position: fixed; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 236, 190, .3) 0, rgba(255, 226, 170, .16) calc(var(--r) * .45), rgba(255, 220, 160, 0) calc(var(--r) * .95));
+  --r: calc((250px + var(--level) * 150px) * var(--fl));
+}
+.eyes { position: fixed; z-index: 6; display: flex; gap: 13px; pointer-events: none; transition: opacity .25s; animation: lids 6s steps(1) infinite; }
+.eyes i { width: 9px; height: 5px; border-radius: 50%; background: #ffdf9a; box-shadow: 0 0 9px 2px rgba(255, 190, 90, .75); }
+.eyes.a { left: 8%; top: 66%; } .eyes.b { right: 11%; top: 34%; animation-delay: -2.3s; transform: scale(.7); } .eyes.c { left: 31%; top: 13%; animation-delay: -4.1s; transform: scale(.55); }
+.eyes.lit { opacity: 0; transition-duration: .05s; }
+@keyframes lids { 0%, 100% { visibility: visible; } 47% { visibility: hidden; } 49% { visibility: visible; } 52% { visibility: hidden; } 54% { visibility: visible; } }
+
+/* ---------- tape artefacts ---------- */
+.vhs { position: fixed; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; background: repeating-linear-gradient(rgba(0, 0, 0, .3) 0 1px, transparent 1px 3px); }
+.vhs::before { /* snow */
+  content: ""; position: absolute; inset: -120px; opacity: .2; mix-blend-mode: screen; animation: snow .35s steps(5) infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes snow { 20% { transform: translate(-40px, 30px); } 40% { transform: translate(60px, -50px); } 60% { transform: translate(-70px, -20px); } 80% { transform: translate(30px, 70px); } }
+.vhs::after { /* tracking bar */
+  content: ""; position: absolute; left: 0; right: 0; top: -120px; height: 90px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, .09) 35%, rgba(255, 255, 255, .2) 50%, rgba(255, 255, 255, .06) 70%, transparent);
+  -webkit-backdrop-filter: blur(1.5px) brightness(1.5); backdrop-filter: blur(1.5px) brightness(1.5);
+  animation: track 7s linear infinite;
+}
+@keyframes track { to { transform: translateY(calc(100vh + 240px)); } }
+.head { position: fixed; left: 0; right: 0; bottom: 0; height: 7px; z-index: 8; pointer-events: none; opacity: .5; background: repeating-linear-gradient(90deg, #fff 0 5px, transparent 5px 23px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .6) 0 11px, transparent 11px 67px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .7) 0 3px, transparent 3px 41px); transform: skewX(-30deg); animation: head .18s steps(3) infinite; }
+@keyframes head { 33% { background-position: 43px 0, -19px 0, 7px 0; } 66% { background-position: -27px 0, 31px 0, -13px 0; } }
+
+@media (hover: none) { .dark, .beam { --r: calc((320px + var(--level) * 150px) * var(--fl)); } }
+@media (max-width: 720px) {
+  .deck { grid-template-columns: 1fr; }
+  .he-vu { width: 140px; justify-self: center; }
+  .tally.b, .tally.d { display: none; }
+  .osd { font-size: 1.25rem; gap: .8rem; white-space: nowrap; }
+  .he-nav { font-size: 1.05rem; letter-spacing: 0; gap: .5rem; }
+}
+</style>
+</head>
+<body>
+<i class="tally a" aria-hidden="true"></i><i class="tally b" aria-hidden="true"></i><i class="tally c" aria-hidden="true"></i><i class="tally d" aria-hidden="true"></i>
+
+<header class="osd">
+  <a class="he-badge" href="index.html">Human Error <i>404</i></a>
+  <span class="osd-state" aria-hidden="true"></span>
+  <span id="counter" aria-hidden="true">0:00:00</span>
+</header>
+
+<main>
+  <h1>Horror</h1>
+  <div class="deck">
+    <div class="he-player" data-track="horror" data-wave="line"></div>
+    <div class="he-vu"></div>
+  </div>
+</main>
+
+<nav class="he-nav" data-genre="horror"></nav>
+
+<div class="dark" aria-hidden="true"></div>
+<div class="beam" aria-hidden="true"></div>
+<div class="eyes a" aria-hidden="true"><i></i><i></i></div>
+<div class="eyes b" aria-hidden="true"><i></i><i></i></div>
+<div class="eyes c" aria-hidden="true"><i></i><i></i></div>
+<div class="vhs" aria-hidden="true"></div>
+<div class="head" aria-hidden="true"></div>
+
+<script src="js/peaks.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/site.js"></script>
+<script>
+/* The torch follows the pointer. Eyes in the dark close when the light finds them. */
+(function () {
+  var root = document.documentElement, deck = document.querySelector(".deck").getBoundingClientRect();
+  var x = deck.left + deck.width * .3, y = deck.top + deck.height * .4, tx = x, ty = y;
+  var eyes = Array.prototype.slice.call(document.querySelectorAll(".eyes")), counter = document.getElementById("counter");
+  addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; });
+  addEventListener("pointerdown", function (e) { tx = e.clientX; ty = e.clientY; });
+  (function frame() {
+    x += (tx - x) * .18; y += (ty - y) * .18;
+    root.style.setProperty("--mx", x.toFixed(1) + "px");
+    root.style.setProperty("--my", y.toFixed(1) + "px");
+    root.style.setProperty("--fl", Math.random() < .035 ? ".8" : "1");
+    eyes.forEach(function (el) {
+      var r = el.getBoundingClientRect(), dx = r.left + r.width / 2 - x, dy = r.top + r.height / 2 - y;
+      el.classList.toggle("lit", dx * dx + dy * dy < 250 * 250);
+    });
+    var t = window.HE ? HE.audio.currentTime || 0 : 0, s = Math.floor(t);
+    counter.textContent = "0:" + ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + s % 60).slice(-2);
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>

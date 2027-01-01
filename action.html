@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action. Human Error</title>
+<meta name="description" content="Action music for video games by Human Error. Stealthy and menacing.">
+<meta name="theme-color" content="#050807">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+:root {
+  --bg: #050807; --fg: #b9f5c6; --dim: #5f8f6c; --accent: #a6ffba; --on-accent: #050807; --alert: #ff3b30;
+  --font-display: "Chakra Petch", "Eurostile", sans-serif;
+  --font-body: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --wave: rgba(166, 255, 186, .22); --wave-played: #a6ffba; --wave-h: 46px; --wave-bar: 2; --wave-gap: 3;
+}
+body {
+  display: flex; flex-direction: column; overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(0, 0, 0, .75) 100%),
+    linear-gradient(rgba(150, 255, 180, .05) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(150, 255, 180, .05) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--bg);
+}
+body::after { /* scanlines */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+.frame { position: fixed; inset: 12px; pointer-events: none; z-index: 10; }
+.frame i { position: absolute; width: 26px; height: 26px; border: 2px solid var(--accent); opacity: .7; }
+.frame i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.frame i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+
+.hud-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 2rem;
+  padding: 1.8rem clamp(1.6rem, 5vw, 3.5rem) 0;
+  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+}
+.he-badge { margin-right: auto; }
+.stat { display: inline-flex; align-items: center; gap: .5rem; color: var(--dim); }
+.stat b { font-weight: 500; color: var(--fg); }
+.dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+
+main {
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.6rem, 5vw, 3.5rem);
+  max-width: 1400px; width: 100%; margin: 0 auto;
+}
+
+/* sonar */
+.sonar { position: relative; width: min(100%, 62vh); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; border: 1px solid rgba(166, 255, 186, .45); background: radial-gradient(circle, rgba(166, 255, 186, .07), transparent 70%); box-shadow: 0 0 calc(20px + var(--level) * 90px) rgba(166, 255, 186, calc(.08 + var(--level) * .3)), inset 0 0 50px rgba(166, 255, 186, .06); }
+.sonar::before, .sonar::after { content: ""; position: absolute; background: rgba(166, 255, 186, .22); }
+.sonar::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.sonar::after { top: 50%; left: 0; right: 0; height: 1px; }
+.ring { position: absolute; inset: 0; margin: auto; border-radius: 50%; border: 1px solid rgba(166, 255, 186, .28); }
+.ring:nth-of-type(1) { width: 75%; height: 75%; }
+.ring:nth-of-type(2) { width: 50%; height: 50%; }
+.ring:nth-of-type(3) { width: 25%; height: 25%; }
+.sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(166, 255, 186, .55), rgba(166, 255, 186, .12) 12%, transparent 30%); animation: spin 6s linear infinite; animation-play-state: paused; }
+.is-playing .sweep { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.echo { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--alert); opacity: calc(var(--level) * .9); transform: scale(calc(.25 + var(--level) * .78)); }
+.blip { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--alert); box-shadow: 0 0 14px 4px rgba(255, 59, 48, .7); opacity: 0; }
+.is-playing .blip { animation: blip 6s linear infinite; }
+.blip.b1 { left: 68%; top: 26%; animation-delay: .7s; }
+.blip.b2 { left: 24%; top: 62%; animation-delay: 3.9s; }
+.blip.b3 { left: 58%; top: 76%; animation-delay: 2.6s; }
+@keyframes blip { 0% { opacity: 1; transform: scale(1.4); } 40% { opacity: .35; transform: scale(1); } 100% { opacity: 0; } }
+.sonar-read { position: absolute; left: 50%; bottom: -2.2rem; transform: translateX(-50%); white-space: nowrap; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.sonar-read b { color: var(--alert); font-weight: 500; }
+.is-playing .sonar-read .idle, .sonar-read .live { display: none; }
+.is-playing .sonar-read .live { display: inline; }
+
+/* briefing */
+.brief h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.6rem, 11vw, 9.5rem); line-height: .85; letter-spacing: .02em; text-transform: uppercase; color: var(--accent); text-shadow: 0 0 calc(10px + var(--level) * 40px) rgba(166, 255, 186, .45); }
+.tag { display: inline-flex; align-items: center; gap: .7rem; margin: 1.2rem 0 2.2rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.35rem); letter-spacing: .24em; text-transform: uppercase; color: var(--alert); }
+.tag::before { content: ""; width: 2.2rem; height: 2px; background: currentColor; }
+.files { counter-reset: file; display: grid; gap: 1rem; }
+.files li { counter-increment: file; position: relative; padding: 1.1rem 1.2rem 1.1rem; border: 1px solid rgba(166, 255, 186, .28); background: rgba(166, 255, 186, .035); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); transition: border-color .2s, background .2s; }
+.files li:has(.is-current) { border-color: var(--accent); background: rgba(166, 255, 186, .08); }
+.files li::before { content: "FILE 0" counter(file); position: absolute; right: 1.4rem; top: .55rem; font-size: .62rem; letter-spacing: .18em; color: var(--dim); }
+.he-player { gap: .7rem 1rem; }
+.he-play { border-radius: 0; width: 3rem; height: 3rem; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.he-title { font-weight: 700; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.he-note { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); opacity: 1; margin-top: .2rem; }
+.he-time { align-self: end; font-size: .78rem; letter-spacing: .08em; color: var(--fg); }
+.he-cur { color: var(--alert); }
+
+.vus { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; max-width: 300px; margin: 1.4rem 0 0; }
+.vus .he-vu { --vu-face: #07140b; --vu-glow: #12351d; --vu-ink: #a6ffba; --vu-red: #ff3b30; --vu-needle: #ff3b30; --vu-cover: #020504; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(166, 255, 186, .45), 0 0 calc(var(--level) * 30px) rgba(166, 255, 186, calc(var(--level) * .5)); }
+.vus .he-vu + .he-vu { --vu-gain: 74; }
+.he-nav { position: relative; z-index: 5; font-family: var(--font-body); color: var(--fg); padding-bottom: 1.8rem; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; }
+  .sonar { width: min(70vw, 300px); margin-bottom: 2rem; }
+  .stat.hide-s { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="hud-top">
+  <a class="he-badge" href="index.html">Human Error <i>404</i></a>
+  <span class="stat"><i class="dot"></i>Tracks <b>02</b></span>
+  <span class="stat hide-s">Mode <b>Stealth</b></span>
+</header>
+
+<main>
+  <div class="sonar" aria-hidden="true">
+    <i class="ring"></i><i class="ring"></i><i class="ring"></i>
+    <b class="sweep"></b>
+    <b class="echo"></b>
+    <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+    <span class="sonar-read"><span class="idle">Standing by</span><span class="live"><b>Contact</b> tracking</span></span>
+  </div>
+
+  <div class="brief">
+    <h1>Action</h1>
+    <p class="tag">Stealthy and menacing</p>
+    <ol class="files">
+      <li><div class="he-player" data-track="action-1" data-wave="ticks"></div></li>
+      <li><div class="he-player" data-track="action-2" data-wave="ticks"></div></li>
+    </ol>
+    <div class="vus"><div class="he-vu"></div><div class="he-vu"></div></div>
+  </div>
+</main>
+
+<nav class="he-nav" data-genre="action"></nav>
+
+<script src="js/peaks.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
