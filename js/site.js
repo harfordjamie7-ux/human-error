@@ -502,6 +502,56 @@
   refresh();
   requestAnimationFrame(tick);
 
+  /* ---------- the music follows you from page to page ----------
+     Opening a genre page plays its music: from where it was if it is already playing, else from the start.
+     Going back to the front page keeps a playing tune going. Some phones only allow sound after a tap
+     on the new page: then a small "Tap for sound" shows and the first tap anywhere starts it. */
+  var CARRY = "he-carry";
+  function pageOf(a) { return (a.getAttribute("href") || "").split(/[?#]/)[0]; }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href]");
+    if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || a.target === "_blank") return;
+    var page = pageOf(a), playing = !!current && !audio.paused, go = null;
+    var g = GENRES.filter(function (x) { return x.page === page; })[0];
+    if (g) {
+      if (playing && current.genre === g.id) go = { id: current.id, t: audio.currentTime };
+      else {
+        var first = TRACKS.filter(function (t) { return t.genre === g.id && t.state !== "missing"; })[0];
+        if (first) go = { id: first.id, t: 0 };
+      }
+    } else if (page === "index.html" && playing) go = { id: current.id, t: audio.currentTime };
+    if (!go) return;
+    go.at = Date.now();
+    try { sessionStorage.setItem(CARRY, JSON.stringify(go)); } catch (e) {}
+  });
+  function carryOn() {
+    var go = null;
+    try { go = JSON.parse(sessionStorage.getItem(CARRY)); sessionStorage.removeItem(CARRY); } catch (e) {}
+    if (!go || !byId[go.id] || Date.now() - go.at > 30000) return;
+    play(go.id, go.t || 0);
+    var p = audio.play();
+    if (!p || !p.catch) return;
+    p.catch(function (err) {
+      if (!err || err.name !== "NotAllowedError") return;
+      var tip = document.createElement("button");
+      tip.type = "button"; tip.className = "he-tap"; tip.textContent = "Tap for sound";
+      body.appendChild(tip);
+      function done() {
+        tip.remove();
+        document.removeEventListener("click", tap, true);
+        audio.removeEventListener("play", done);
+      }
+      function tap(ev) {
+        var other = ev.target.closest && ev.target.closest("a,button,.he-wave,.he-knob");
+        if (other && other !== tip) return; /* that control does its own thing */
+        done(); play(go.id, go.t || 0);
+      }
+      document.addEventListener("click", tap, true);
+      audio.addEventListener("play", done);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", carryOn); else setTimeout(carryOn, 0);
+
   /* ---------- knob: HE.knob(el, { metal, scale, time, touch, get, move, done }) ----------
      time: true marks the scale in minutes and seconds: call el.setTime(seconds) with the track length.
      touch: true lets a finger turn it anywhere, "cap" only on the knob itself so the page still scrolls.
