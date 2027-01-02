@@ -149,12 +149,6 @@ body { overflow-x: hidden; background: #0b0d10; }
 
 /* knobs */
 .dial { width: min(136px, 86%); margin-top: .45rem; }
-.dial::after { content: ""; position: absolute; inset: 20%; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--c), 0 0 22px 3px var(--c); opacity: 0; pointer-events: none; }
-.mod.is-felt .dial::after { animation: felt 1.3s ease-out; }
-.mod-no { transition: color .6s; }
-.mod.is-felt .mod-no { color: var(--c); transition: color .1s; }
-@keyframes felt { from { transform: scale(1); opacity: .85; } to { transform: scale(1.75); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mod.is-felt .dial::after { animation: none; } }
 .mod-time { margin-top: -.45rem; font-weight: 500; font-size: .92rem; letter-spacing: .06em; color: var(--silk-dim); font-variant-numeric: tabular-nums; }
 .mod-time b { font-weight: 500; color: var(--cream); }
 .mod.is-on .mod-time b { color: var(--c); }
@@ -625,20 +619,6 @@ body { overflow-x: hidden; background: #0b0d10; }
   /* ----- knobs (drawn by HE.knob in site.js) ----- */
   var mods = $$(".mod");
   var tracks = window.HE_TRACKS || [];
-  /* let go of a knob and it guesses how you feel, for a moment */
-  var MOODS = {
-    "action": ["wary", "bold", "unstoppable"], "dark-fantasy": ["brooding", "bewitched", "doomed"],
-    "platform": ["bouncy", "cheerful", "overjoyed"], "exploration": ["curious", "free", "homesick"],
-    "horror": ["uneasy", "spooked", "petrified"], "space-opera": ["tiny", "awestruck", "heroic"]
-  };
-  function feel(m, g, v) {
-    var line = $(".mod-no", m);
-    if (m._no == null) m._no = line.textContent;
-    clearTimeout(m._felt);
-    m.classList.remove("is-felt"); void m.offsetWidth; m.classList.add("is-felt");
-    line.textContent = "Feeling " + MOODS[g][Math.min(2, Math.floor(v * 3))];
-    m._felt = setTimeout(function () { m.classList.remove("is-felt"); line.textContent = m._no; }, 2600);
-  }
   mods.forEach(function (m) {
     var g = m.getAttribute("data-genre"), dial = $(".dial", m), key = $("[data-play]", m);
     function track() {
@@ -660,7 +640,6 @@ body { overflow-x: hidden; background: #0b0d10; }
       done: function (v) {
         var t = track();
         m._hold = null; m._p = null;
-        if (v != null) feel(m, g, v);
         if (v != null && t && t.dur) HE.play(t.id, Math.min(t.dur - .4, v * t.dur));
       }
     });
