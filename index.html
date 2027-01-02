@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/base.css?v=3">
 <style>
 :root {
   --night: #0b0d10;
@@ -50,12 +50,12 @@ body { overflow-x: hidden; background: #0b0d10; }
 
 /* ---------- hero ---------- */
 .hero {
-  position: relative; min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem);
-  display: grid; align-content: center; justify-items: center; gap: clamp(1rem, 3vh, 2.2rem);
-  padding: 1rem var(--pad) clamp(3rem, 9vh, 6rem); text-align: center;
+  position: relative; min-height: calc(100vh - 15rem); min-height: calc(100svh - 15rem); /* the synth shows at the bottom of the screen */
+  display: grid; align-content: center; justify-items: center; gap: clamp(.7rem, 2vh, 1.4rem);
+  padding: 0 var(--pad) 5.5rem; text-align: center;
 }
 .mark {
-  font-weight: 500; font-size: clamp(2.9rem, 14.6vw, 12.5rem); line-height: .92; letter-spacing: -.035em;
+  font-weight: 500; font-size: clamp(2.9rem, min(13vw, 17vh), 10.5rem); line-height: .92; letter-spacing: -.035em;
   color: var(--cream); user-select: none;
 }
 /* the one error: a letter that has slipped */
@@ -74,8 +74,34 @@ body { overflow-x: hidden; background: #0b0d10; }
 .reel.is-playing .ico-play { display: none; }
 .reel.is-playing .ico-pause { display: block; }
 
+/* the selector: one dial for the six genres, wired down into the synth */
+.hero > * { position: relative; z-index: 1; }
+.selector { position: relative; width: 13rem; height: 11.4rem; margin: .5rem 0 .2rem; }
+.sel-dial { position: absolute; left: 50%; top: 50%; width: 8.6rem; margin: -4.3rem 0 0 -4.3rem; --c: #ece5d2; }
+.pick {
+  position: absolute; display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .2rem; white-space: nowrap;
+  appearance: none; border: 0; background: none; font-family: inherit; cursor: pointer; text-shadow: 0 1px 6px rgba(0, 0, 0, .8);
+  font-weight: 500; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #a8a294; transition: color .25s;
+}
+.pick i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); background: color-mix(in srgb, var(--c) 40%, #0a0a0a); box-shadow: 0 0 0 2px #050505, 0 0 0 3px rgba(255, 255, 255, .22); transition: background .25s, box-shadow .25s; }
+.pick:hover, .pick.is-sel { color: var(--cream); }
+.pick.is-sel i { background: var(--c); box-shadow: 0 0 0 2px #050505, 0 0 0 3px rgba(255, 255, 255, .3), 0 0 calc(10px + var(--level) * 22px) 3px var(--c); }
+.pick:nth-of-type(-n+3) { right: calc(50% + 4.3rem); flex-direction: row-reverse; }
+.pick:nth-of-type(n+4) { left: calc(50% + 4.3rem); }
+.pick:nth-of-type(1), .pick:nth-of-type(6) { bottom: .5rem; }
+.pick:nth-of-type(2), .pick:nth-of-type(5) { top: 50%; margin-top: -1.1rem; }
+.pick:nth-of-type(3), .pick:nth-of-type(4) { top: .3rem; }
+.pick:nth-of-type(3) { right: calc(50% + 2.9rem); } .pick:nth-of-type(4) { left: calc(50% + 2.9rem); }
+.outs { display: flex; gap: 1.25rem; margin-top: .5rem; }
+.outs i { width: 22px; height: 22px; border-radius: 50%; }
+.hero .drops { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
+.drops .cable-signal { stroke-dasharray: 3 44; }
+.drops .is-live .cable-signal { animation-duration: 1.5s; }
+.mod.is-cue .led::before { background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5), 0 0 12px 2px var(--c); }
+@media (max-width: 560px) { .pick { font-size: .68rem; letter-spacing: .05em; gap: .4rem; } .outs { gap: .8rem; } }
+
 /* ---------- the synth ---------- */
-.rig { position: relative; padding: 0 clamp(.4rem, 2.4vw, 2.5rem) clamp(3rem, 8vw, 6rem); }
+.rig { position: relative; z-index: 1; padding: 0 clamp(.4rem, 2.4vw, 2.5rem) clamp(3rem, 8vw, 6rem); }
 .cab { --cheek: clamp(16px, 2.5vw, 34px); position: relative; max-width: 1300px; margin: 0 auto; padding: 0 var(--cheek); }
 .cab::before, .cab::after { /* walnut cheeks */
   content: ""; position: absolute; top: -14px; bottom: -14px; width: var(--cheek); border-radius: 8px;
@@ -405,7 +431,18 @@ body { overflow-x: hidden; background: #0b0d10; }
   <section class="hero">
     <h1 class="mark">Human Err<i>o</i>r</h1>
     <p class="lede">Original music for video games</p>
+    <div class="selector" role="group" aria-label="Choose a genre to play">
+      <div class="sel-dial" id="sel" aria-hidden="true"></div>
+      <button class="pick" type="button" data-pick="action" style="--c:#8fa878"><i></i>Action</button>
+      <button class="pick" type="button" data-pick="dark-fantasy" style="--c:#85759f"><i></i>Dark Fantasy</button>
+      <button class="pick" type="button" data-pick="platform" style="--c:#cfae5c"><i></i>Platform</button>
+      <button class="pick" type="button" data-pick="exploration" style="--c:#c47a44"><i></i>Exploration</button>
+      <button class="pick" type="button" data-pick="horror" style="--c:#a9453a"><i></i>Horror</button>
+      <button class="pick" type="button" data-pick="space-opera" style="--c:#4f9390"><i></i>Space Opera</button>
+    </div>
     <button class="reel" type="button" data-reel><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg>Play the reel</button>
+    <div class="outs" aria-hidden="true"><i data-from="action" style="--c:#8fa878"></i><i data-from="dark-fantasy" style="--c:#85759f"></i><i data-from="platform" style="--c:#cfae5c"></i><i data-from="exploration" style="--c:#c47a44"></i><i data-from="horror" style="--c:#a9453a"></i><i data-from="space-opera" style="--c:#4f9390"></i></div>
+    <svg class="drops" id="drops" aria-hidden="true"></svg>
   </section>
 
   <section class="rig" id="genres" aria-label="Genres">
@@ -564,7 +601,7 @@ body { overflow-x: hidden; background: #0b0d10; }
 
 <script src="js/peaks.js"></script>
 <script src="js/tracks.js"></script>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 <script>
 /* Home page extras: liquid light show, knobs, scope, tape deck, patch cables. */
 (function () {
@@ -780,8 +817,55 @@ body { overflow-x: hidden; background: #0b0d10; }
       c.classList.toggle("is-live", !!t && playing && c.getAttribute("data-cable") === t.genre);
     });
   }
+  /* ----- selector on the landing screen: one dial, six genres, six cables down to the modules ----- */
+  var sel = document.getElementById("sel"), drops = document.getElementById("drops"), at = 0, turning = false, rest = performance.now();
+  var picks = $$(".pick");
+  function point(i) {
+    at = i;
+    var t = mods[i]._track();
+    if (!turning) sel.style.setProperty("--p", (i / 5).toFixed(3));
+    picks.forEach(function (b, k) { b.classList.toggle("is-sel", k === i); });
+    mods.forEach(function (m, k) { m.classList.toggle("is-cue", k === i); });
+    $$(".cable", drops).forEach(function (c, k) { c.classList.toggle("is-live", k === i); });
+    if (t) document.body.setAttribute("data-rest", t.id);
+  }
+  function start(i) { rest = performance.now(); point(i); var t = mods[i]._track(); if (t) HE.toggle(t.id); }
+  picks.forEach(function (b, i) { b.addEventListener("click", function () { start(i); }); });
+  HE.knob(sel, {
+    scale: false, touch: "cap",
+    get: function () { return at / 5; },
+    move: function (v) { turning = true; sel.style.setProperty("--p", v.toFixed(4)); point(Math.round(v * 5)); },
+    done: function (v) {
+      turning = false; rest = performance.now();
+      if (v == null) return start(at);
+      var i = Math.round(v * 5), t = mods[i]._track();
+      point(i); if (t && !(HE.current() === t && !HE.audio.paused)) HE.play(t.id);
+    }
+  });
+  function dropCables() {
+    var box = drops.getBoundingClientRect(), cab = $(".panel").getBoundingClientRect(), wide = innerWidth > 1020, out = "";
+    drops.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+    $$(".outs i").forEach(function (j, i) {
+      var p = centre(j, box), m = mods[i].getBoundingClientRect();
+      var x2 = (wide ? m.left + m.width / 2 : cab.left + cab.width * (i + .5) / 6) - box.left, y2 = box.height + 16, drop = y2 - p[1];
+      var d = "M" + p[0].toFixed(1) + " " + (p[1] + 3).toFixed(1) + " C" + p[0].toFixed(1) + " " + (p[1] + drop * .75).toFixed(1) + "," + x2.toFixed(1) + " " + (p[1] + drop * .25).toFixed(1) + "," + x2.toFixed(1) + " " + y2.toFixed(1);
+      out += '<g class="cable" style="--c:' + getComputedStyle(mods[i]).getPropertyValue("--c").trim() + '"><path class="cable-shadow" d="' + d + '"/>' + plug(p) +
+        '<path class="cable-edge" d="' + d + '"/><path class="cable-line" d="' + d + '"/><path class="cable-shine" d="' + d + '"/><path class="cable-signal" d="' + d + '"/></g>';
+    });
+    drops.innerHTML = out; point(at);
+  }
+  /* left alone, the dial steps round the genres by itself; while music plays it points at the genre you hear */
+  setInterval(function () {
+    var cur = HE.current();
+    if (turning) return;
+    if (cur && !HE.audio.paused) {
+      rest = performance.now();
+      mods.forEach(function (m, i) { if (m.getAttribute("data-genre") === cur.genre && i !== at) point(i); });
+    } else if (!still && performance.now() - rest > 3800) { rest = performance.now(); point((at + 1) % 6); }
+  }, 250);
+
   var timer;
-  function soon() { clearTimeout(timer); timer = setTimeout(cables, 60); }
+  function soon() { clearTimeout(timer); timer = setTimeout(function () { cables(); dropCables(); }, 60); }
   var missing = "";
   new MutationObserver(function () {
     var now = mods.map(function (m) { return m.classList.contains("is-missing") ? 1 : 0; }).join("");

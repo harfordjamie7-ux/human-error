@@ -360,7 +360,8 @@
   }
 
   /* ---------- the loop: progress + loudness ---------- */
-  var vuA = 0, vuB = 0, lastSig = "";
+  var vuA = 0, vuB = 0, lastSig = "", wasResting = null;
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function tick() {
     var target = 0;
     if (current && !audio.paused) {
@@ -372,7 +373,13 @@
       }
       players.forEach(function (p) { if (p.track === current) paint(p); });
       paintDock();
+    } else if (!calm) {
+      /* at rest the page moves quietly to its own track, without sound, so no dial stands still */
+      var rest = PEAKS[body.getAttribute("data-rest") || (players[0] && players[0].track && players[0].track.id)];
+      if (rest && rest.e && rest.e.length) target = (rest.e[Math.floor(performance.now() / 50 + rest.e.length * 0.4) % rest.e.length] || 0) / 99 * 0.6; /* starts in the thick of it, not on a quiet intro */
     }
+    var resting = !calm && audio.paused;
+    if (resting !== wasResting) { wasResting = resting; body.classList.toggle("is-resting", resting); }
     level += (target - level) * (target > level ? 0.45 : 0.12);
     if (level < 0.002) level = 0;
     /* meter needles have weight: they swing up and fall back slower than the signal */
