@@ -163,9 +163,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 
-/* shown only when a phone wants a tap before it lets the page make sound */
-.he-tap {
-  position: fixed; left: 50%; bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 90;
-  padding: .8rem 1.3rem; border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
-  background: rgba(12,12,12,.9); color: #f3ead6; font: 600 1rem/1 system-ui, sans-serif; cursor: pointer;
-}
+/* a page opened over this one, so the music never stops (see "opening pages" in js/site.js) */
+.he-page { position: fixed; inset: 0; z-index: 9999; width: 100%; height: 100%; border: 0; background: #0b0b0b; }
+html.he-covered, html.he-covered body { overflow: hidden; }
+html.he-covered body > :not(.he-page) { display: none !important; }

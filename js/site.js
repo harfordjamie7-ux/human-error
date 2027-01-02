@@ -26,9 +26,26 @@
     t.state = "unknown"; // unknown | ok | missing
   });
 
-  var audio = new Audio();
-  audio.preload = "metadata";
-  var current = null; // track object
+  /* Opening a page never reloads the site: it opens over the page you are on, and the one
+     sound keeps running underneath. "host" is that page, when this one was opened from it. */
+  var host = null;
+  try { if (window.parent !== window && window.parent.HE && window.parent.HE.go) host = window.parent.HE; } catch (e) {}
+  var shown = null; // the page opened over this one: {page, frame}
+  var held = [], nativeRaf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = function (fn) { /* a covered page rests */
+    if (shown) { held.push(fn); return 0; }
+    return nativeRaf(fn);
+  };
+
+  var audio = host ? host.audio : new Audio();
+  if (!host) audio.preload = "metadata";
+  var current = host && host.current() ? byId[host.current().id] || null : null; // track object
+  var wired = [];
+  function onAudio(type, fn) {
+    var f = function () { if (!shown) fn(); };
+    wired.push([type, f]); audio.addEventListener(type, f);
+  }
+  function unwire() { wired.forEach(function (w) { audio.removeEventListener(w[0], w[1]); }); wired = []; }
   var queue = null; // list of ids when playing a run of tracks
   var reel = false; // true while the whole reel is playing
   var level = 0;
@@ -65,7 +82,8 @@
     if (!t || t.state === "missing") return;
     if (current !== t) {
       current = t;
-      audio.src = t.file;
+      if (host) host.sync(t.id);
+      audio.src = new URL(t.file, location.href).href;
       if (from) audio.currentTime = from;
       setMedia(t);
     } else if (from != null) {
@@ -102,23 +120,24 @@
     return out.length ? out : TRACKS.map(function (t) { return t.id; });
   }
   function setMedia(t) {
-    if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+    var w = host ? window.parent : window;
+    if (!("mediaSession" in w.navigator) || !w.MediaMetadata) return;
     var g = genreOf(t);
-    navigator.mediaSession.metadata = new MediaMetadata({
+    w.navigator.mediaSession.metadata = new w.MediaMetadata({
       title: t.title, artist: "Human Error", album: g ? g.name : ""
     });
   }
 
-  audio.addEventListener("play", refresh);
-  audio.addEventListener("pause", refresh);
-  audio.addEventListener("ended", function () {
+  onAudio("play", refresh);
+  onAudio("pause", refresh);
+  onAudio("ended", function () {
     if (!step(1)) { queue = null; reel = false; refresh(); }
   });
-  audio.addEventListener("error", function () {
+  onAudio("error", function () {
     if (current) { current.state = "missing"; }
     if (!step(1)) refresh();
   });
-  audio.addEventListener("loadedmetadata", function () {
+  onAudio("loadedmetadata", function () {
     if (current && isFinite(audio.duration)) { current.dur = audio.duration; refresh(); }
   });
 
@@ -502,55 +521,64 @@
   refresh();
   requestAnimationFrame(tick);
 
-  /* ---------- the music follows you from page to page ----------
-     Opening a genre page plays its music: from where it was if it is already playing, else from the start.
-     Going back to the front page keeps a playing tune going. Some phones only allow sound after a tap
-     on the new page: then a small "Tap for sound" shows and the first tap anywhere starts it. */
-  var CARRY = "he-carry";
-  function pageOf(a) { return (a.getAttribute("href") || "").split(/[?#]/)[0]; }
+  /* ---------- opening pages without stopping the music ----------
+     Opening a genre page plays its music, or lets it run on if it is already playing.
+     The address, the back button and reloading work as on any other site. */
+  var HOME = "index.html", VERSION = "5", homeScroll = 0, homeTitle = document.title;
+  function fileOf(path) { return path.split(/[?#]/)[0].split("/").pop() || HOME; }
+  function known(page) { return page === HOME || GENRES.some(function (g) { return g.page === page; }); }
+  var own = fileOf(location.pathname);
+  function soundFor(page) {
+    var g = GENRES.filter(function (x) { return x.page === page; })[0];
+    if (!g || (current && current.genre === g.id && !audio.paused)) return;
+    queue = null; reel = false;
+    if (current && current.genre === g.id) { play(current.id); return; }
+    var first = TRACKS.filter(function (t) { return t.genre === g.id && t.state !== "missing"; })[0];
+    if (first) play(first.id);
+  }
+  function go(page, hash, push) {
+    if (page === (shown ? shown.page : own)) return;
+    soundFor(page); /* first, while the tap still counts */
+    queue = null; reel = false;
+    if (push) history.pushState(null, "", page + (hash || ""));
+    if (shown) {
+      try { shown.frame.contentWindow.HE.unwire(); } catch (e) {}
+      shown.frame.remove();
+    } else homeScroll = window.pageYOffset;
+    if (page === own) {
+      shown = null;
+      root.classList.remove("he-covered");
+      document.title = homeTitle;
+      var at = hash && document.getElementById(hash.slice(1));
+      if (at) at.scrollIntoView(); else window.scrollTo({ top: push ? 0 : homeScroll, behavior: "instant" });
+      window.dispatchEvent(new Event("resize"));
+      refresh();
+      held.splice(0).forEach(function (fn) { nativeRaf(fn); });
+      return;
+    }
+    var f = document.createElement("iframe");
+    f.className = "he-page";
+    f.title = "Human Error";
+    f.allow = "autoplay";
+    f.addEventListener("load", function () {
+      try { document.title = f.contentDocument.title; f.contentWindow.focus(); } catch (e) {}
+    });
+    f.src = page + "?v=" + VERSION + (hash || "");
+    shown = { page: page, frame: f };
+    root.classList.add("he-covered");
+    body.appendChild(f);
+  }
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a[href]");
     if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || a.target === "_blank") return;
-    var page = pageOf(a), playing = !!current && !audio.paused, go = null;
-    var g = GENRES.filter(function (x) { return x.page === page; })[0];
-    if (g) {
-      if (playing && current.genre === g.id) go = { id: current.id, t: audio.currentTime };
-      else {
-        var first = TRACKS.filter(function (t) { return t.genre === g.id && t.state !== "missing"; })[0];
-        if (first) go = { id: first.id, t: 0 };
-      }
-    } else if (page === "index.html" && playing) go = { id: current.id, t: audio.currentTime };
-    if (!go) return;
-    go.at = Date.now();
-    try { sessionStorage.setItem(CARRY, JSON.stringify(go)); } catch (e) {}
+    if (a.origin !== location.origin || a.getAttribute("href").charAt(0) === "#" || !known(fileOf(a.pathname))) return;
+    ev.preventDefault();
+    (host ? host.go : go)(fileOf(a.pathname), a.hash, true);
   });
-  function carryOn() {
-    var go = null;
-    try { go = JSON.parse(sessionStorage.getItem(CARRY)); sessionStorage.removeItem(CARRY); } catch (e) {}
-    if (!go || !byId[go.id] || Date.now() - go.at > 30000) return;
-    play(go.id, go.t || 0);
-    var p = audio.play();
-    if (!p || !p.catch) return;
-    p.catch(function (err) {
-      if (!err || err.name !== "NotAllowedError") return;
-      var tip = document.createElement("button");
-      tip.type = "button"; tip.className = "he-tap"; tip.textContent = "Tap for sound";
-      body.appendChild(tip);
-      function done() {
-        tip.remove();
-        document.removeEventListener("click", tap, true);
-        audio.removeEventListener("play", done);
-      }
-      function tap(ev) {
-        var other = ev.target.closest && ev.target.closest("a,button,.he-wave,.he-knob");
-        if (other && other !== tip) return; /* that control does its own thing */
-        done(); play(go.id, go.t || 0);
-      }
-      document.addEventListener("click", tap, true);
-      audio.addEventListener("play", done);
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", carryOn); else setTimeout(carryOn, 0);
+  if (!host) window.addEventListener("popstate", function () {
+    var page = fileOf(location.pathname);
+    if (known(page)) go(page, "", false);
+  });
 
   /* ---------- knob: HE.knob(el, { metal, scale, time, touch, get, move, done }) ----------
      time: true marks the scale in minutes and seconds: call el.setTime(seconds) with the track length.
@@ -657,5 +685,8 @@
   var canVolume = (function () { try { var a = document.createElement("audio"); a.volume = 0.5; return a.volume === 0.5; } catch (e) { return false; } })();
   if (!canVolume) root.classList.add("he-no-volume");
 
-  window.HE = { play: play, toggle: toggle, audio: audio, current: function () { return current; }, knob: knob, icons: ICO, canVolume: canVolume };
+  window.HE = {
+    go: host ? null : go, unwire: unwire,
+    sync: function (id) { current = byId[id] || null; },
+    play: play, toggle: toggle, audio: audio, current: function () { return current; }, knob: knob, icons: ICO, canVolume: canVolume };
 })();
