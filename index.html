@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/base.css?v=2">
 <style>
 :root {
   --night: #0b0d10;
@@ -142,14 +142,16 @@ body { overflow-x: hidden; background: #0b0d10; }
   box-shadow: 0 1px 0 #000;
 }
 .mod .screw.tl, .mod .screw.tr { top: 15px; }
-.mod-no { font-weight: 500; font-size: .62rem; letter-spacing: .26em; color: var(--silk-dim); }
+.mod-no { font-weight: 500; font-size: .68rem; letter-spacing: .1em; color: var(--silk-dim); }
 .mod h3 { margin-top: .1rem; font-weight: 700; font-size: clamp(.84rem, 1.22vw, 1.06rem); letter-spacing: .17em; text-transform: uppercase; line-height: 1.15; min-height: 2.3em; display: grid; align-items: center; }
 .mod h3 a { text-decoration: none; transition: color .2s; }
 .mod h3 a:hover { color: var(--c); }
 
 /* knobs */
 .dial { width: min(136px, 86%); margin-top: .45rem; }
-.mod-info { margin-top: -.5rem; min-height: 1.2em; }
+.mod-time { margin-top: -.45rem; font-weight: 500; font-size: .92rem; letter-spacing: .06em; color: var(--silk-dim); font-variant-numeric: tabular-nums; }
+.mod-time b { font-weight: 500; color: var(--cream); }
+.mod.is-on .mod-time b { color: var(--c); }
 
 /* lamp and key */
 .mod-row { display: flex; align-items: center; gap: 1rem; margin: .95rem 0 .85rem; }
@@ -350,7 +352,6 @@ body { overflow-x: hidden; background: #0b0d10; }
 /* ---------- smaller screens ---------- */
 .he-no-volume .unit--vol { display: none; }
 .he-no-volume .master { grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr) minmax(0, 1.1fr) minmax(0, 1.45fr); }
-@media (hover: none) { .mod .dial { cursor: default; } }
 @media (max-width: 1020px) {
   .mods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mod { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .08), inset -1px 0 0 rgba(0, 0, 0, .9), inset 0 -1px 0 #000; }
@@ -412,10 +413,10 @@ body { overflow-x: hidden; background: #0b0d10; }
         <div class="mods">
           <article class="mod" data-card data-genre="action" style="--c:#8fa878">
             <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-            <span class="mod-no">01</span>
+            <span class="mod-no">01 · 2 tracks</span>
             <h3><a href="action.html">Action</a></h3>
             <div class="dial" aria-hidden="true"></div>
-            <p class="silk mod-info" data-genre-info="action"></p>
+            <p class="mod-time">Time</p>
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="action-1" data-queue="genre"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="action.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="action"></span></div>
@@ -426,7 +427,7 @@ body { overflow-x: hidden; background: #0b0d10; }
             <span class="mod-no">02</span>
             <h3><a href="dark-fantasy.html">Dark Fantasy</a></h3>
             <div class="dial" aria-hidden="true"></div>
-            <p class="silk mod-info" data-genre-info="dark-fantasy"></p>
+            <p class="mod-time">Time</p>
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="dark-fantasy"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="dark-fantasy.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="dark-fantasy"></span></div>
@@ -437,7 +438,7 @@ body { overflow-x: hidden; background: #0b0d10; }
             <span class="mod-no">03</span>
             <h3><a href="platform.html">Platform</a></h3>
             <div class="dial" aria-hidden="true"></div>
-            <p class="silk mod-info" data-genre-info="platform"></p>
+            <p class="mod-time">Time</p>
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="platform"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="platform.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="platform"></span></div>
@@ -448,7 +449,7 @@ body { overflow-x: hidden; background: #0b0d10; }
             <span class="mod-no">04</span>
             <h3><a href="exploration.html">Exploration</a></h3>
             <div class="dial" aria-hidden="true"></div>
-            <p class="silk mod-info" data-genre-info="exploration"></p>
+            <p class="mod-time">Time</p>
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="exploration"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="exploration.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="exploration"></span></div>
@@ -459,7 +460,7 @@ body { overflow-x: hidden; background: #0b0d10; }
             <span class="mod-no">05</span>
             <h3><a href="horror.html">Horror</a></h3>
             <div class="dial" aria-hidden="true"></div>
-            <p class="silk mod-info" data-genre-info="horror"></p>
+            <p class="mod-time">Time</p>
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="horror"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="horror.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="horror"></span></div>
@@ -470,7 +471,7 @@ body { overflow-x: hidden; background: #0b0d10; }
             <span class="mod-no">06</span>
             <h3><a href="space-opera.html">Space Opera</a></h3>
             <div class="dial" aria-hidden="true"></div>
-            <p class="silk mod-info" data-genre-info="space-opera"></p>
+            <p class="mod-time">Time</p>
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="space-opera"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="space-opera.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="space-opera"></span></div>
@@ -557,7 +558,7 @@ body { overflow-x: hidden; background: #0b0d10; }
 
 <script src="js/peaks.js"></script>
 <script src="js/tracks.js"></script>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=2"></script>
 <script>
 /* Home page extras: liquid light show, knobs, scope, tape deck, patch cables. */
 (function () {
@@ -626,7 +627,10 @@ body { overflow-x: hidden; background: #0b0d10; }
       var id = key.getAttribute("data-play");
       return tracks.filter(function (t) { return t.id === id; })[0];
     }
+    m._clock = $(".mod-time", m);
+    m._track = track;
     HE.knob(dial, {
+      time: true, touch: "cap",
       get: function () {
         var t = track();
         if (!t || !t.dur || t.state === "missing") return null;
@@ -768,12 +772,21 @@ body { overflow-x: hidden; background: #0b0d10; }
   soon();
 
   /* ----- every frame: knob positions, tape and reels ----- */
+  function mmss(s) { return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
   var last = performance.now(), lastP = 0;
   function frame(now) {
     var dt = Math.min(.1, (now - last) / 1000); last = now;
     var cur = window.HE && HE.current(), playing = !!cur && !HE.audio.paused;
     var prog = cur && cur.dur ? Math.min(1, HE.audio.currentTime / cur.dur) : 0;
     mods.forEach(function (m) {
+      var t = m._track(), on = !!cur && t === cur;
+      if (t && t.dur) {
+        var sec = Math.round(t.dur), at = Math.floor(m._hold != null ? m._hold * t.dur : on ? HE.audio.currentTime : 0);
+        if (m._len !== sec) { m._len = sec; $(".dial", m).setTime(sec); }
+        var clock = "Time <b>" + mmss(at) + "</b> / " + mmss(sec);
+        if (m._txt !== clock) { m._txt = clock; m._clock.innerHTML = clock; }
+      }
+      if (m._on !== on) { m._on = on; m.classList.toggle("is-on", on); }
       if (m._hold != null) return;
       var v = cur && cur.genre === m.getAttribute("data-genre") ? prog.toFixed(4) : "0";
       if (m._p !== v) { m._p = v; m.style.setProperty("--p", v); }

@@ -128,6 +128,10 @@ img, svg, canvas { display: block; max-width: 100%; }
 .he-knob.is-live { cursor: grab; }
 .he-knob.is-drag { cursor: grabbing; }
 .he-knob.is-touch { touch-action: none; }
+.k-grab { position: absolute; inset: 19%; border-radius: 50%; touch-action: none; }
+.k-arc, .k-arc-bg { fill: none; stroke-width: 2.2; }
+.k-arc-bg { stroke: rgba(236, 229, 210, .13); }
+.k-arc { stroke: var(--c, #ffab1f); stroke-dasharray: var(--p, 0) 2; }
 .he-knob svg { width: 100%; height: 100%; max-width: none; overflow: visible; }
 .k-maj { stroke: var(--knob-ink, #ece5d2); stroke-width: 1.5; }
 .k-min { stroke: var(--knob-ink-dim, #8f8979); stroke-width: 1; }

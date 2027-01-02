@@ -495,7 +495,9 @@
   refresh();
   requestAnimationFrame(tick);
 
-  /* ---------- knob: HE.knob(el, { metal, scale, touch, get, move, done }) ----------
+  /* ---------- knob: HE.knob(el, { metal, scale, time, touch, get, move, done }) ----------
+     time: true marks the scale in minutes and seconds: call el.setTime(seconds) with the track length.
+     touch: true lets a finger turn it anywhere, "cap" only on the knob itself so the page still scrolls.
      Draws a knob in el. Its position is the CSS variable --p (0 to 1) on el or any parent.
      With get/move/done it can be turned by hand: get() gives the start position (null = locked),
      move(v) runs while it turns, done(v) when it is let go (v is null if it was not turned). */
@@ -519,7 +521,8 @@
       body.appendChild(holder.firstChild);
     }
     var s = '<svg viewBox="' + (o.scale === false ? "23 23 94 104" : "0 0 140 140") + '" focusable="false">', i, xy;
-    if (o.scale !== false) {
+    if (o.time) s += '<path class="k-arc-bg" d="M' + kAt(44, -135) + "A44 44 0 1 1 " + kAt(44, 135) + '"/><path class="k-arc" pathLength="1" d="M' + kAt(44, -135) + "A44 44 0 1 1 " + kAt(44, 135) + '"/><g class="k-scale"></g>';
+    else if (o.scale !== false) {
       s += '<g class="k-scale">';
       for (i = 0; i <= 20; i++) s += '<path class="' + (i % 2 ? "k-min" : "k-maj") + '" d="M' + kAt(46.5, -135 + i * 13.5) + "L" + kAt(i % 2 ? 49.5 : 52.5, -135 + i * 13.5) + '"/>';
       for (i = 0; i <= 10; i++) { xy = kAt(60.5, -135 + i * 27).split(" "); s += '<text x="' + xy[0] + '" y="' + xy[1] + '">' + i + "</text>"; }
@@ -543,17 +546,28 @@
     } else s += '<circle cx="70" cy="70" r="24.5" fill="url(#he-k-gloss)"/>';
     el.classList.add("he-knob");
     el.innerHTML = s + '<circle cx="70" cy="70" r="24.5" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.1"/></svg>';
+    if (o.time) el.setTime = function (sec) {
+      var out = "", step = sec > 150 ? 30 : 15, t, xy, deg;
+      var mark = function (t) { deg = -135 + t / sec * 270; xy = kAt(62.5, deg).split(" "); out += '<path class="k-maj" d="M' + kAt(47, deg) + "L" + kAt(52.5, deg) + '"/><text x="' + xy[0] + '" y="' + xy[1] + '">' + Math.floor(t / 60) + ":" + ("0" + Math.round(t % 60)).slice(-2) + "</text>"; };
+      sec = Math.round(sec);
+      for (t = step / 3; t < sec; t += step / 3) if (t % step) out += '<path class="k-min" d="M' + kAt(47, -135 + t / sec * 270) + "L" + kAt(50, -135 + t / sec * 270) + '"/>';
+      for (t = 0; t < sec; t += step) if ((sec - t) / sec * 270 > 22) mark(t);
+      mark(sec);
+      el.querySelector(".k-scale").innerHTML = out;
+    };
     if (!o.get) return;
 
     el.classList.add("is-live");
-    if (o.touch) el.classList.add("is-touch");
+    var cap = null;
+    if (o.touch === "cap") { cap = document.createElement("i"); cap.className = "k-grab"; el.appendChild(cap); }
+    else if (o.touch) el.classList.add("is-touch");
     var drag = null;
     function where(ev) {
       var r = el.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
       return Math.sqrt(dx * dx + dy * dy) < r.width * 0.07 ? null : Math.atan2(dx, -dy) * 180 / Math.PI;
     }
     el.addEventListener("pointerdown", function (ev) {
-      if ((ev.pointerType === "touch" && !o.touch) || ev.button) return;
+      if ((ev.pointerType === "touch" && (!o.touch || (cap && ev.target !== cap))) || ev.button) return;
       var v = o.get();
       if (v == null) return;
       ev.preventDefault();
