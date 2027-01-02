@@ -5,36 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Human Error. Original music for video games</title>
 <meta name="description" content="Human Error writes original music for video games. Action, dark fantasy, platform, exploration, horror and space opera.">
-<meta name="theme-color" content="#14061f">
+<meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Modak&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
 :root {
-  --night: #14061f;
-  --cream: #f6ecd2;
+  --night: #0b0d10;
+  --cream: #ece7da;
   --silk: #ece5d2;
   --silk-dim: #8f8979;
   --amber: #ffab1f;
-  --magenta: #ff2e88;
+  --magenta: #b4502e;
   --bg: var(--night);
   --fg: var(--cream);
   --font-body: "Jost", "Futura", "Century Gothic", sans-serif;
-  --fat: "Modak", "Cooper Black", "Arial Black", sans-serif;
-  --script: "Yellowtail", "Brush Script MT", cursive;
   --pad: clamp(1rem, 4vw, 3.5rem);
   --chrome: conic-gradient(from 215deg, #fff, #7f7f7f 11%, #ececec 25%, #5c5c5c 39%, #e0e0e0 54%, #717171 69%, #f4f4f4 85%, #fff);
 }
 html { scroll-behavior: smooth; }
-body { overflow-x: hidden; background: #14061f; }
+body { overflow-x: hidden; background: #0b0d10; }
 ::selection { background: var(--magenta); color: #fff; }
 
-/* ---------- liquid light show (whole page backdrop) ---------- */
+/* ---------- slow dark oil lights (whole page backdrop) ---------- */
 .lights {
   position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%;
-  background: radial-gradient(circle at 30% 30%, #ff2e88, transparent 45%), radial-gradient(circle at 75% 60%, #ff8a1f, transparent 50%), radial-gradient(circle at 50% 90%, #19c3b1, transparent 45%), #2a0a4a;
+  background: radial-gradient(circle at 25% 30%, #12343a, transparent 50%), radial-gradient(circle at 78% 62%, #4a2114, transparent 50%), #0b0d10;
 }
 .lights canvas { width: 100%; height: 100%; }
 
@@ -57,51 +55,24 @@ body { overflow-x: hidden; background: #14061f; }
   padding: 1rem var(--pad) clamp(3rem, 9vh, 6rem); text-align: center;
 }
 .mark {
-  font-family: var(--fat); font-weight: 400;
-  font-size: clamp(5.2rem, 24.5vw, 23rem); line-height: .74; letter-spacing: -.01em;
-  color: var(--cream);
-  filter: url(#melt) drop-shadow(.035em .04em 0 #1a0628) drop-shadow(0 0 .25em rgba(20, 6, 31, .55));
-  transform: rotate(-3deg) scale(calc(1 + var(--level) * .035));
-  padding: .12em 0 .04em; user-select: none;
+  font-weight: 500; font-size: clamp(2.9rem, 14.6vw, 12.5rem); line-height: .92; letter-spacing: -.035em;
+  color: var(--cream); user-select: none;
 }
-.mark span { display: block; }
-.mark span + span { margin-left: .5em; }
-.lede {
-  padding: .55em 1.1em .5em 1.3em; border-radius: 4px;
-  background: #1a0628; color: var(--cream); box-shadow: 6px 6px 0 rgba(26, 6, 40, .35);
-  font-size: clamp(.9rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: .26em; text-transform: uppercase;
-  transform: rotate(-1.5deg);
-}
+/* the one error: a letter that has slipped */
+.mark i { display: inline-block; font-style: normal; transform: translateY(.085em) rotate(11deg); transform-origin: 20% 90%; margin-right: .035em; }
+.lede { font-size: clamp(1.05rem, 1.9vw, 1.55rem); font-weight: 400; color: #c9c3b4; }
 
 /* the big lamp that plays everything */
 .reel {
-  display: inline-flex; align-items: center; gap: 1.1rem;
-  padding: .55rem 2rem .55rem .55rem; border: 0; border-radius: 999px;
-  background: linear-gradient(#2a2a2a, #0d0d0d); color: var(--cream);
-  font-weight: 600; font-size: 1rem; letter-spacing: .22em; text-transform: uppercase;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 #000, 0 0 0 1px #000, 0 16px 34px rgba(0, 0, 0, .55);
-  transition: transform .15s;
+  display: inline-flex; align-items: center; gap: .9rem; margin-top: .6rem;
+  padding: .95rem 1.7rem .95rem 1.4rem; border: 1px solid rgba(236, 231, 218, .45); border-radius: 4px;
+  background: rgba(11, 13, 16, .45); color: var(--cream); font-weight: 500; font-size: 1.1rem;
+  transition: background .2s, color .2s;
 }
-.reel:hover { transform: translateY(-2px); }
-.reel:active { transform: translateY(1px); }
-.reel-lamp {
-  flex: none; width: 3.8rem; height: 3.8rem; padding: .36rem; border-radius: 50%;
-  background: var(--chrome); box-shadow: 0 2px 3px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(0, 0, 0, .4);
-}
-.reel-dome {
-  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
-  background: radial-gradient(circle at 36% 27%, #fff8e2 0, #ffc654 20%, #ff9216 54%, #b03a06 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(45, 12, 0, .8), inset 0 -5px 8px rgba(95, 22, 0, .5), inset 0 3px 4px rgba(255, 255, 255, .5), 0 0 22px 3px rgba(255, 150, 30, .6);
-}
-.reel .ico { width: 1.4rem; height: 1.4rem; fill: #3a1402; filter: drop-shadow(0 1px 0 rgba(255, 236, 190, .6)); }
-.reel .ico-play { margin-left: .16rem; }
+.reel:hover, .reel.is-playing { background: var(--cream); color: #0b0d10; }
+.reel .ico { width: 1.05rem; height: 1.05rem; fill: currentColor; }
 .reel.is-playing .ico-play { display: none; }
 .reel.is-playing .ico-pause { display: block; }
-.reel.is-playing .reel-dome {
-  background: radial-gradient(circle at 36% 27%, #fff 0, #ff9cc6 20%, #ff2e88 54%, #96093f 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(50, 0, 20, .8), inset 0 -5px 8px rgba(90, 0, 40, .5), inset 0 3px 4px rgba(255, 255, 255, .5), 0 0 calc(22px + var(--level) * 40px) 4px rgba(255, 60, 140, .8);
-}
-.reel.is-playing .ico { fill: #3a0418; filter: drop-shadow(0 1px 0 rgba(255, 200, 225, .6)); }
 
 /* ---------- the synth ---------- */
 .rig { position: relative; padding: 0 clamp(.4rem, 2.4vw, 2.5rem) clamp(3rem, 8vw, 6rem); }
@@ -144,7 +115,7 @@ body { overflow-x: hidden; background: #14061f; }
   background: radial-gradient(circle at 35% 30%, #fff, #8d877a 60%, #4f4a41); box-shadow: 0 1px 0 rgba(255, 255, 255, .6), inset 0 0 0 .5px rgba(0, 0, 0, .5);
 }
 .plate::before { left: .6rem; } .plate::after { right: .6rem; }
-.plate b { font: 400 1.85rem/1 var(--script); letter-spacing: .01em; text-shadow: 0 1px 0 rgba(255, 255, 255, .7); }
+.plate b { font-weight: 600; font-size: 1.05rem; line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255, 255, 255, .7); }
 .plate span { font-weight: 600; font-size: .64rem; letter-spacing: .26em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
 .power { display: inline-flex; align-items: center; gap: .8rem; }
 .jewel { width: 28px; height: 28px; padding: 4.5px; border-radius: 50%; background: var(--chrome); box-shadow: 0 2px 3px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(0, 0, 0, .4); }
@@ -229,20 +200,17 @@ body { overflow-x: hidden; background: #14061f; }
 .jack { display: block; width: 34px; aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='n' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fbfbfb'/%3E%3Cstop offset='.45' stop-color='%23a7a7a7'/%3E%3Cstop offset='1' stop-color='%23505050'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235e5e5e'/%3E%3Cstop offset='.5' stop-color='%23dcdcdc'/%3E%3Cstop offset='1' stop-color='%237a7a7a'/%3E%3C/linearGradient%3E%3CradialGradient id='h' cx='.5' cy='.4' r='.62'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.72' stop-color='%23070707'/%3E%3Cstop offset='1' stop-color='%232a2a2a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='20.6' cy='21.9' rx='18.5' ry='18' fill='%23000' opacity='.6'/%3E%3Cpolygon points='38,20 29,35.59 11,35.59 2,20 11,4.41 29,4.41' fill='url(%23n)' stroke='%231d1d1d' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpolygon points='35.2,20 27.6,33.16 12.4,33.16 4.8,20 12.4,6.84 27.6,6.84' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='.6'/%3E%3Ccircle cx='20' cy='20' r='12.4' fill='url(%23b)' stroke='%232c2c2c' stroke-width='.7'/%3E%3Ccircle cx='20' cy='20' r='10.3' fill='none' stroke='%23000' stroke-opacity='.28' stroke-width='.8'/%3E%3Ccircle cx='20' cy='20' r='8.4' fill='url(%23h)' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M13.5 23.7a7.5 7.5 0 0 0 13 0' fill='none' stroke='%23fff' stroke-opacity='.24' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .mod-out { display: grid; justify-items: center; gap: .4rem; margin-top: 1.15rem; }
 .mod.is-missing .dial, .mod.is-missing .led { opacity: .45; }
-.mod .soon { display: none; position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-9deg); z-index: 2; }
+.mod .soon { display: none; position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 2; }
 .mod.is-missing .soon { display: inline-block; }
 
 /* label tape */
 .dymo {
   display: inline-block; padding: .44em .8em .38em; border-radius: 2px; white-space: nowrap; color: #fff;
-  background: linear-gradient(rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 20%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, .26)), var(--tape, #c8251a);
+  background: linear-gradient(rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 20%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, .26)), var(--tape, #1d1d1d);
   font-weight: 600; font-size: .68rem; line-height: 1; letter-spacing: .24em; text-transform: uppercase;
   text-shadow: 0 1px 0 rgba(0, 0, 0, .45), 0 -1px 0 rgba(255, 255, 255, .35), 0 0 2px rgba(255, 255, 255, .45);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .75), 0 3px 6px rgba(0, 0, 0, .35);
 }
-.dymo--blue { --tape: #2353c4; }
-.dymo--green { --tape: #23834b; }
-.dymo--black { --tape: #1d1d1d; }
 
 /* patch bay */
 .bay {
@@ -306,7 +274,7 @@ body { overflow-x: hidden; background: #14061f; }
 .he-dock-meta { grid-area: meta; display: flex; align-items: center; text-decoration: none; min-width: 0; }
 .he-dock-title {
   display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: .44em .8em .38em; border-radius: 2px; white-space: nowrap; color: #fff;
-  background: linear-gradient(rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 20%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, .26)), #2353c4;
+  background: linear-gradient(rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 20%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, .26)), #1d1d1d;
   font-weight: 600; font-size: .7rem; line-height: 1; letter-spacing: .22em; text-transform: uppercase;
   text-shadow: 0 1px 0 rgba(0, 0, 0, .45), 0 -1px 0 rgba(255, 255, 255, .35); box-shadow: 0 1px 2px rgba(0, 0, 0, .75), 0 3px 6px rgba(0, 0, 0, .35);
 }
@@ -344,8 +312,7 @@ body { overflow-x: hidden; background: #14061f; }
 .blank .screw { width: 10px; height: 10px; }
 .blank .screw.tl, .blank .screw.tr { top: 6px; } .blank .screw.bl, .blank .screw.br { bottom: 6px; }
 .blank .screw.tl, .blank .screw.bl { left: 6px; } .blank .screw.tr, .blank .screw.br { right: 6px; }
-.blank .dymo { font-size: .64rem; letter-spacing: .18em; transform: rotate(var(--t, -3deg)); }
-.blank:nth-child(2n) { --t: 2.5deg; } .blank:nth-child(3n) { --t: -1deg; } .blank:nth-child(5n) { --t: 4deg; }
+.blank .dymo { font-size: .64rem; letter-spacing: .18em; }
 
 /* patch cables */
 .cables { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; z-index: 3; }
@@ -364,30 +331,21 @@ body { overflow-x: hidden; background: #14061f; }
 .plug-boot { fill: #222; fill: color-mix(in srgb, var(--c) 48%, #000); }
 
 /* ---------- statement ---------- */
-.says { position: relative; padding: clamp(3rem, 10vw, 8rem) var(--pad); text-align: center; background: linear-gradient(rgba(20, 6, 31, 0), rgba(20, 6, 31, .5) 30%, rgba(20, 6, 31, .5) 70%, rgba(20, 6, 31, 0)); }
-.says-big {
-  font-family: var(--fat); font-size: clamp(3.2rem, 12.5vw, 12rem); line-height: .8; color: var(--cream);
-  filter: url(#melt) drop-shadow(.03em .04em 0 #1a0628);
-  transform: rotate(2deg);
-}
-.says-big em { font-style: normal; color: #ffd23f; }
+.says { padding: clamp(4rem, 11vw, 9rem) var(--pad) clamp(3rem, 8vw, 6rem); text-align: center; }
+.says-big { font-weight: 300; font-size: clamp(2.1rem, 6.2vw, 5.6rem); line-height: 1.08; letter-spacing: -.02em; color: var(--cream); text-wrap: balance; }
+.says-big em { font-style: normal; font-weight: 500; }
 
 /* ---------- contact ---------- */
-.contact { padding: clamp(2rem, 6vw, 5rem) var(--pad) clamp(3rem, 8vw, 6rem); display: grid; justify-items: center; }
-.bill {
-  width: min(100%, 60rem); padding: clamp(1.8rem, 5vw, 4rem); text-align: center;
-  background: var(--cream); color: #1a0628; border: 4px solid #1a0628; border-radius: 10px; box-shadow: 12px 12px 0 #1a0628;
-  transform: rotate(.8deg);
-}
-.bill h2 { font-family: var(--fat); font-weight: 400; font-size: clamp(3rem, 11vw, 9.5rem); line-height: .8; color: #e0225f; filter: url(#melt); }
-.bill p { margin: 1.2rem auto 1.6rem; max-width: 30ch; font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 500; line-height: 1.4; }
-.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.contact { padding: 0 var(--pad) clamp(4rem, 9vw, 7rem); }
+.bill { max-width: 1300px; margin: 0 auto; padding-top: clamp(2rem, 4vw, 3.2rem); border-top: 1px solid rgba(236, 231, 218, .28); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 3rem; }
+.bill h2 { font-weight: 500; font-size: clamp(1.7rem, 3.2vw, 2.7rem); line-height: 1.1; letter-spacing: -.01em; }
+.bill p { margin-top: .5rem; font-size: 1.15rem; color: #c9c3b4; }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; }
 .btn {
-  display: inline-flex; align-items: center; padding: .95rem 1.6rem; border-radius: 999px; border: 3px solid #1a0628;
-  background: #1a0628; color: var(--cream); text-decoration: none; font-weight: 700; font-size: .9rem; letter-spacing: .18em; text-transform: uppercase;
-  box-shadow: 4px 4px 0 #e0225f; transition: transform .15s, box-shadow .15s;
+  display: inline-flex; align-items: center; padding: .95rem 1.6rem; border-radius: 4px;
+  background: var(--cream); color: #0b0d10; text-decoration: none; font-weight: 500; font-size: 1.1rem; transition: background .2s;
 }
-.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #e0225f; }
+.btn:hover { background: #fff; }
 
 /* ---------- smaller screens ---------- */
 .he-no-volume .unit--vol { display: none; }
@@ -409,11 +367,10 @@ body { overflow-x: hidden; background: #14061f; }
   .top { justify-content: center; }
   .rail { padding: .7rem .9rem; }
   .plate { gap: .6rem; padding: .4rem 1.5rem .45rem; }
-  .plate b { font-size: 1.45rem; }
+  .plate b { font-size: .84rem; }
   .plate span { font-size: .54rem; letter-spacing: .2em; }
   .power .silk { display: none; }
   .blank .dymo { font-size: .54rem; letter-spacing: .1em; padding-left: .55em; padding-right: .55em; }
-  .says-big { line-height: .9; }
 }
 </style>
 </head>
@@ -422,10 +379,6 @@ body { overflow-x: hidden; background: #14061f; }
 <div class="lights" aria-hidden="true"><canvas id="lights"></canvas></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="melt" x="-6%" y="-12%" width="112%" height="124%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.013" numOctaves="2" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
     <radialGradient id="plug-gloss" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
     <linearGradient id="dk-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363636"/><stop offset="1" stop-color="#191919"/></linearGradient>
     <linearGradient id="dk-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
@@ -443,9 +396,9 @@ body { overflow-x: hidden; background: #14061f; }
 
 <main>
   <section class="hero">
-    <h1 class="mark"><span>Human</span><span>Error</span></h1>
+    <h1 class="mark">Human Err<i>o</i>r</h1>
     <p class="lede">Original music for video games</p>
-    <button class="reel" type="button" data-reel><span class="reel-lamp"><span class="reel-dome"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></span>Play the reel</button>
+    <button class="reel" type="button" data-reel><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg>Play the reel</button>
   </section>
 
   <section class="rig" id="genres" aria-label="Genres">
@@ -457,7 +410,7 @@ body { overflow-x: hidden; background: #14061f; }
         </div>
 
         <div class="mods">
-          <article class="mod" data-card data-genre="action" style="--c:#9be564">
+          <article class="mod" data-card data-genre="action" style="--c:#8fa878">
             <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
             <span class="mod-no">01</span>
             <h3><a href="action.html">Action</a></h3>
@@ -466,9 +419,9 @@ body { overflow-x: hidden; background: #14061f; }
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="action-1" data-queue="genre"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="action.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="action"></span></div>
-            <span class="dymo dymo--black soon">Soon</span>
+            <span class="dymo soon">Soon</span>
           </article>
-          <article class="mod" data-card data-genre="dark-fantasy" style="--c:#a57bff">
+          <article class="mod" data-card data-genre="dark-fantasy" style="--c:#85759f">
             <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
             <span class="mod-no">02</span>
             <h3><a href="dark-fantasy.html">Dark Fantasy</a></h3>
@@ -477,9 +430,9 @@ body { overflow-x: hidden; background: #14061f; }
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="dark-fantasy"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="dark-fantasy.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="dark-fantasy"></span></div>
-            <span class="dymo dymo--black soon">Soon</span>
+            <span class="dymo soon">Soon</span>
           </article>
-          <article class="mod" data-card data-genre="platform" style="--c:#ffd23f">
+          <article class="mod" data-card data-genre="platform" style="--c:#cfae5c">
             <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
             <span class="mod-no">03</span>
             <h3><a href="platform.html">Platform</a></h3>
@@ -488,9 +441,9 @@ body { overflow-x: hidden; background: #14061f; }
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="platform"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="platform.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="platform"></span></div>
-            <span class="dymo dymo--black soon">Soon</span>
+            <span class="dymo soon">Soon</span>
           </article>
-          <article class="mod" data-card data-genre="exploration" style="--c:#ff8a1f">
+          <article class="mod" data-card data-genre="exploration" style="--c:#c47a44">
             <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
             <span class="mod-no">04</span>
             <h3><a href="exploration.html">Exploration</a></h3>
@@ -499,9 +452,9 @@ body { overflow-x: hidden; background: #14061f; }
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="exploration"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="exploration.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="exploration"></span></div>
-            <span class="dymo dymo--black soon">Soon</span>
+            <span class="dymo soon">Soon</span>
           </article>
-          <article class="mod" data-card data-genre="horror" style="--c:#ff3b30">
+          <article class="mod" data-card data-genre="horror" style="--c:#a9453a">
             <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
             <span class="mod-no">05</span>
             <h3><a href="horror.html">Horror</a></h3>
@@ -510,9 +463,9 @@ body { overflow-x: hidden; background: #14061f; }
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="horror"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="horror.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="horror"></span></div>
-            <span class="dymo dymo--black soon">Soon</span>
+            <span class="dymo soon">Soon</span>
           </article>
-          <article class="mod" data-card data-genre="space-opera" style="--c:#22d3c5">
+          <article class="mod" data-card data-genre="space-opera" style="--c:#4f9390">
             <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
             <span class="mod-no">06</span>
             <h3><a href="space-opera.html">Space Opera</a></h3>
@@ -521,7 +474,7 @@ body { overflow-x: hidden; background: #14061f; }
             <div class="mod-row"><i class="led"></i><button class="key" type="button" data-play="space-opera"><span class="key-cap"><svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 2.3v11.4L14 8z"/></svg><svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 2.6h3.1v10.8H3.6zM9.3 2.6h3.1v10.8H9.3z"/></svg></span></button></div>
             <a class="mod-open" href="space-opera.html">Open page</a>
             <div class="mod-out"><span class="silk">Out</span><span class="jack" data-jack="space-opera"></span></div>
-            <span class="dymo dymo--black soon">Soon</span>
+            <span class="dymo soon">Soon</span>
           </article>
         </div>
 
@@ -570,13 +523,13 @@ body { overflow-x: hidden; background: #14061f; }
           <h3 class="silk">Still to come</h3>
           <div class="blank-row">
             <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo">Adventure</span></div>
-            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo dymo--blue">Action-Adventure</span></div>
-            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo dymo--green">RPG</span></div>
-            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo dymo--black">Simulation</span></div>
+            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo">Action-Adventure</span></div>
+            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo">RPG</span></div>
+            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo">Simulation</span></div>
             <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo">Strategy</span></div>
-            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo dymo--blue">Sports and Racing</span></div>
-            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo dymo--green">Puzzle and Party</span></div>
-            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo dymo--black">Sandbox</span></div>
+            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo">Sports and Racing</span></div>
+            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo">Puzzle and Party</span></div>
+            <div class="blank"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i><span class="dymo">Sandbox</span></div>
           </div>
         </div>
 
@@ -591,8 +544,10 @@ body { overflow-x: hidden; background: #14061f; }
 
   <section class="contact" id="contact">
     <div class="bill">
-      <h2>Making a game?</h2>
-      <p>This music is written for game developers.</p>
+      <div>
+        <h2>Making a game?</h2>
+        <p>This music is written for game developers.</p>
+      </div>
       <div class="btns">
         <a class="btn" href="https://www.youtube.com/@AmbientMusic404" data-contact-youtube target="_blank" rel="noopener">Ambient work on YouTube</a>
       </div>
@@ -623,15 +578,15 @@ body { overflow-x: hidden; background: #14061f; }
       "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
       "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}",
       "float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}",
-      "vec3 pal(float x){vec3 c1=vec3(.20,.03,.38),c2=vec3(.96,.12,.50),c3=vec3(1.,.50,.08),c4=vec3(1.,.84,.22),c5=vec3(.06,.70,.66);",
-      "x=fract(x)*5.;float k=smoothstep(.15,.85,fract(x));",
+      "vec3 pal(float x){vec3 c1=vec3(.035,.045,.06),c2=vec3(.05,.15,.18),c3=vec3(.03,.04,.055),c4=vec3(.30,.115,.055),c5=vec3(.085,.05,.075);",
+      "x=fract(x)*5.;float k=smoothstep(0.,1.,fract(x));",
       "if(x<1.)return mix(c1,c2,k);if(x<2.)return mix(c2,c3,k);if(x<3.)return mix(c3,c4,k);if(x<4.)return mix(c4,c5,k);return mix(c5,c1,k);}",
-      "void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);float tt=t*.045;vec2 p=uv*1.15;",
+      "void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);float tt=t*.022;vec2 p=uv*1.15;",
       "vec2 q=vec2(fbm(p+vec2(0.,tt)),fbm(p+vec2(5.2,1.3)-tt));",
       "vec2 w=vec2(fbm(p+3.*q+vec2(1.7,9.2)+tt*.7),fbm(p+3.*q+vec2(8.3,2.8)-tt*.5));",
       "float f=fbm(p+3.3*w);float x=f*1.7+length(q)*.45+tt*.35+lv*.12;",
-      "vec3 c=pal(x);float b=fract(x*5.);float e=smoothstep(0.,.055,min(b,1.-b));c*=mix(.14,1.,e);",
-      "c+=pow(max(0.,fbm(p*2.6+w*3.5)-.52),2.)*2.2*vec3(1.,.95,.8);",
+      "vec3 c=pal(x);",
+      "c+=pow(max(0.,fbm(p*2.6+w*3.5)-.52),2.)*.7*vec3(1.,.8,.6);",
       "c*=.78+.5*lv;c*=1.-.32*dot(uv,uv);gl_FragColor=vec4(c,1.);}"
     ].join("\n");
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }

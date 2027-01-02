@@ -9,13 +9,13 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
 :root {
   --cream: #f6e6c4; --mustard: #e9ad34; --orange: #e0692b; --rust: #a83b2c; --brown: #3a2015; --plum: #2b1a3a;
   --bg: var(--brown); --fg: var(--cream); --accent: var(--mustard); --on-accent: var(--brown);
-  --font-body: "Jost", "Futura", sans-serif; --font-display: "Alfa Slab One", "Rockwell", serif;
+  --font-body: "Jost", "Futura", sans-serif;
   --wave: rgba(58, 32, 21, .34); --wave-played: #a83b2c; --wave-h: 34px; --wave-bar: 3; --wave-gap: 2;
   --chrome: linear-gradient(#fdfdfd, #a7a7a7 16%, #ededed 38%, #7b7b7b 60%, #dedede 80%, #8b8b8b);
 }
@@ -53,9 +53,8 @@ body { display: flex; flex-direction: column; overflow-x: hidden; background: va
 
 h1 {
   position: relative; z-index: 3; margin-top: clamp(.4rem, 2.4vh, 1.6rem); padding: 0 1rem; text-align: center;
-  font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 10.5vw, 8.4rem); line-height: .95; color: var(--cream);
-  text-shadow: .025em .025em 0 var(--mustard), .05em .05em 0 var(--orange), .075em .075em 0 var(--rust), .1em .1em 0 var(--plum);
-  transform: rotate(-2deg);
+  font-weight: 600; font-size: clamp(2.6rem, 9.5vw, 7.6rem); line-height: .95; color: var(--cream);
+  letter-spacing: -.01em; text-shadow: 0 .02em .18em rgba(40, 10, 30, .45);
 }
 
 /* ---------- the dashboard ---------- */
@@ -119,7 +118,7 @@ h1 {
 .cs-brand { font: 600 9px/1 "Jost", sans-serif; letter-spacing: .24em; fill: #3a2015; fill-opacity: .8; }
 .cs-note { font: 600 8.5px/1 "Jost", sans-serif; letter-spacing: .22em; fill: #3a2015; fill-opacity: .7; text-anchor: end; }
 .cs-title { font: 700 34px/1 "Caveat", cursive; fill: #23389a; }
-.cs-side { font: 400 19px/1 "Alfa Slab One", serif; fill: #fffaf0; text-anchor: middle; }
+.cs-side { font: 700 18px/1 "Jost", sans-serif; fill: #fffaf0; text-anchor: middle; }
 
 .st-side { display: grid; align-content: space-between; gap: .8rem; min-width: 0; }
 .st-vus { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; padding: 6px; border-radius: 6px; background: #080808; box-shadow: inset 0 2px 6px #000, 0 1px 0 rgba(255, 255, 255, .12); }
